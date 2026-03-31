@@ -1,0 +1,10 @@
+[
+  {"id":"street_sprinter","tier":"C","role":"grip","stats":{"top_speed":175,"acceleration":68,"handling":76,"durability":62}},
+  {"id":"metro_bullet","tier":"C","role":"boost","stats":{"top_speed":180,"acceleration":70,"handling":69,"durability":59}},
+  {"id":"dust_runner","tier":"C","role":"drift","stats":{"top_speed":172,"acceleration":67,"handling":78,"durability":60}},
+  {"id":"coast_blaze","tier":"B","role":"boost","stats":{"top_speed":188,"acceleration":71,"handling":66,"durability":58}},
+  {"id":"canyon_wolf","tier":"B","role":"grip","stats":{"top_speed":183,"acceleration":69,"handling":74,"durability":66}},
+  {"id":"storm_hawk","tier":"B","role":"drift","stats":{"top_speed":181,"acceleration":70,"handling":77,"durability":61}},
+  {"id":"drift_viper","tier":"A","role":"drift","stats":{"top_speed":182,"acceleration":69,"handling":79,"durability":60}},
+  {"id":"nitro_zenith","tier":"A","role":"boost","stats":{"top_speed":194,"acceleration":74,"handling":68,"durability":57}}
+]
