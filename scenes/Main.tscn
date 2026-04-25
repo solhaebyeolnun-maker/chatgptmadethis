@@ -1,0 +1,97 @@
+[gd_scene load_steps=13 format=3 uid="uid://main"]
+
+[ext_resource type="PackedScene" path="res://scenes/PlayerShip.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/SpaceStation.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/MissionManager.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/Main.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/CameraController.gd" id="6"]
+
+[sub_resource type="ProceduralSkyMaterial" id="1"]
+sky_horizon_color = Color(0.01, 0.01, 0.03, 1)
+sky_top_color = Color(0, 0, 0.01, 1)
+ground_horizon_color = Color(0.01, 0.01, 0.03, 1)
+
+[sub_resource type="Sky" id="2"]
+sky_material = SubResource("1")
+
+[sub_resource type="Environment" id="3"]
+background_mode = 2
+sky = SubResource("2")
+glow_enabled = true
+glow_bloom = 0.35
+ambient_light_source = 3
+ambient_light_color = Color(0.1, 0.12, 0.2, 1)
+
+[sub_resource type="ParticleProcessMaterial" id="4"]
+emission_shape = 3
+emission_box_extents = Vector3(1800, 1800, 1800)
+initial_velocity_min = 0.0
+initial_velocity_max = 0.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.02
+scale_max = 0.07
+color = Color(1, 1, 1, 1)
+
+[sub_resource type="SphereMesh" id="5"]
+radius = 1.0
+height = 2.0
+
+[sub_resource type="SphereMesh" id="6"]
+radius = 1.0
+height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="7"]
+albedo_color = Color(0.1, 0.35, 0.65, 1)
+emission_enabled = true
+emission = Color(0.05, 0.15, 0.3, 1)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("5")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("3")
+
+[node name="Stars" type="GPUParticles3D" parent="."]
+amount = 1600
+lifetime = 999.0
+one_shot = true
+explosiveness = 1.0
+emitting = true
+process_material = SubResource("4")
+draw_pass_1 = SubResource("5")
+
+[node name="Planet" type="MeshInstance3D" parent="."]
+transform = Transform3D(24, 0, 0, 0, 24, 0, 0, 0, 24, -500, -250, -1600)
+mesh = SubResource("6")
+material_override = SubResource("7")
+
+[node name="PlayerShip" parent="." instance=ExtResource("1")]
+global_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+target_path = NodePath("../SpaceStation")
+
+[node name="SpaceStation" parent="." instance=ExtResource("2")]
+global_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3200)
+
+[node name="CameraRig" type="Node3D" parent="."]
+script = ExtResource("6")
+target_path = NodePath("../PlayerShip")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+current = true
+fov = 72.0
+
+[node name="MissionManager" type="Node" parent="."]
+script = ExtResource("4")
+ship_path = NodePath("../PlayerShip")
+station_path = NodePath("../SpaceStation")
+
+[node name="HUD" parent="." instance=ExtResource("3")]
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="Warning" type="AudioStreamPlayer" parent="Audio"]
+
+[node name="Success" type="AudioStreamPlayer" parent="Audio"]
+
+[node name="Fail" type="AudioStreamPlayer" parent="Audio"]

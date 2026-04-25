@@ -1,0 +1,103 @@
+[gd_scene load_steps=2 format=3 uid="uid://menu"]
+
+[ext_resource type="Script" path="res://scripts/MainMenu.gd" id="1"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.03, 0.07, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="MenuPanel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(760, 560)
+
+[node name="VBox" type="VBoxContainer" parent="Center/MenuPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Center/MenuPanel/VBox"]
+text = "오비탈 번: 화학 추진 우주선"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 34
+
+[node name="StartButton" type="Button" parent="Center/MenuPanel/VBox"]
+text = "훈련 시작"
+
+[node name="ControlsButton" type="Button" parent="Center/MenuPanel/VBox"]
+text = "조작 방법"
+
+[node name="SettingsButton" type="Button" parent="Center/MenuPanel/VBox"]
+text = "설정"
+
+[node name="QuitButton" type="Button" parent="Center/MenuPanel/VBox"]
+text = "종료"
+
+[node name="ControlsPanel" type="PanelContainer" parent="Center/MenuPanel"]
+visible = false
+
+[node name="ControlsText" type="RichTextLabel" parent="Center/MenuPanel/ControlsPanel"]
+custom_minimum_size = Vector2(730, 240)
+bbcode_enabled = true
+text = "[b]기본 조작[/b]\nW/S: Pitch  A/D: Yaw  Q/E: Roll\nSpace: 메인 엔진 점화\nShift/Ctrl: 스로틀 증감\nX: 자동 감속 보조\nR: 리셋  Tab: 미션 정보  Esc: 일시정지"
+
+[node name="SettingsPanel" type="PanelContainer" parent="Center/MenuPanel"]
+visible = false
+
+[node name="SettingsVBox" type="VBoxContainer" parent="Center/MenuPanel/SettingsPanel"]
+custom_minimum_size = Vector2(730, 260)
+
+[node name="SensitivityLabel" type="Label" parent="Center/MenuPanel/SettingsPanel/SettingsVBox"]
+text = "마우스 감도"
+
+[node name="Sensitivity" type="HSlider" parent="Center/MenuPanel/SettingsPanel/SettingsVBox"]
+min_value = 0.1
+max_value = 2.0
+step = 0.1
+value = 0.5
+
+[node name="CameraShake" type="CheckBox" parent="Center/MenuPanel/SettingsPanel/SettingsVBox"]
+text = "카메라 흔들림 켜기"
+button_pressed = true
+
+[node name="AutoStabilize" type="CheckBox" parent="Center/MenuPanel/SettingsPanel/SettingsVBox"]
+text = "자동 안정화 켜기"
+button_pressed = true
+
+[node name="HudToggle" type="CheckBox" parent="Center/MenuPanel/SettingsPanel/SettingsVBox"]
+text = "HUD 표시 켜기"
+button_pressed = true
+
+[node name="DifficultyLabel" type="Label" parent="Center/MenuPanel/SettingsPanel/SettingsVBox"]
+text = "난이도"
+
+[node name="Difficulty" type="OptionButton" parent="Center/MenuPanel/SettingsPanel/SettingsVBox"]
+
+[node name="Hint" type="Label" parent="Center/MenuPanel/VBox"]
+text = "뉴턴 물리 기반 조작: 가속 후 관성 이동합니다."
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Center/MenuPanel/VBox/StartButton" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Center/MenuPanel/VBox/ControlsButton" to="." method="_on_controls_pressed"]
+[connection signal="pressed" from="Center/MenuPanel/VBox/SettingsButton" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Center/MenuPanel/VBox/QuitButton" to="." method="_on_quit_pressed"]
+[connection signal="value_changed" from="Center/MenuPanel/SettingsPanel/SettingsVBox/Sensitivity" to="." method="_on_sensitivity_changed"]
+[connection signal="toggled" from="Center/MenuPanel/SettingsPanel/SettingsVBox/CameraShake" to="." method="_on_camera_shake_toggled"]
+[connection signal="toggled" from="Center/MenuPanel/SettingsPanel/SettingsVBox/AutoStabilize" to="." method="_on_auto_stabilize_toggled"]
+[connection signal="toggled" from="Center/MenuPanel/SettingsPanel/SettingsVBox/HudToggle" to="." method="_on_hud_toggled"]
+[connection signal="item_selected" from="Center/MenuPanel/SettingsPanel/SettingsVBox/Difficulty" to="." method="_on_difficulty_selected"]
